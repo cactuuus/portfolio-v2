@@ -1,11 +1,10 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
-	import type { Project, UptimeStats, GithubRepoStats } from '$lib/types';
+	import type { Project, GithubRepoStats } from '$lib/types';
 	import { makeGithubUrl, relativeTime } from '$lib/helpers';
 	import { GITHUB_USERNAME } from '$lib/config';
 	import NormalLink from './NormalLink.svelte';
 	import CopyableCommand from './CopyableCommand.svelte';
-	import UptimeStatsComponent from './UptimeStats.svelte';
 	import StarIcon from '~icons/lucide/star';
 	import GitForkIcon from '~icons/lucide/git-fork';
 	import CircleDotIcon from '~icons/lucide/circle-dot';
@@ -13,15 +12,11 @@
 	let {
 		project,
 		githubStats,
-		githubLoaded,
-		uptimeStats,
-		uptimeLoaded
+		githubLoaded
 	}: {
 		project: Project;
 		githubStats?: GithubRepoStats;
 		githubLoaded: boolean;
-		uptimeStats?: UptimeStats;
-		uptimeLoaded: boolean;
 	} = $props();
 
 	// Derived state for the "last updated" label, used to handle errors gracefully.
@@ -37,10 +32,10 @@
 	});
 </script>
 
-<div class="card md:card-side bg-base-200 overflow-hidden border border-base-content/10 shadow-sm">
-	<div class="relative md:w-xs bg-base-content/10 shrink-0">
+<div class="card overflow-hidden border border-base-content/10 bg-base-200 shadow-sm md:card-side">
+	<div class="relative shrink-0 bg-base-content/10 md:w-xs">
 		{#if project.previewImage}
-			<figure class="w-full h-full">
+			<figure class="h-full w-full">
 				<img
 					loading="lazy"
 					class="aspect-video object-cover"
@@ -49,30 +44,18 @@
 				/>
 			</figure>
 		{:else}
-			<div class="flex items-center justify-center h-full w-full">
-				<span class="text-faint text-sm font-mono py-4">No preview available</span>
+			<div class="flex h-full w-full items-center justify-center">
+				<span class="text-faint py-4 font-mono text-sm">No preview available</span>
 			</div>
 		{/if}
 	</div>
-	<div class="card-body py-2 px-4">
+	<div class="card-body px-4 py-2">
 		<div>
-			<div class="card-title flex items-center justify-between font-normal">
-				<h4 class="font-mono text-lg font-semibold">{project.title}</h4>
-				<div class="font-mono text-xs text-faint">
-					{#if project.uptimeData !== undefined}
-						{#if uptimeStats}
-							<UptimeStatsComponent {uptimeStats} />
-						{:else if !uptimeLoaded}
-							<span class="animate-pulse">loading uptime data...</span>
-						{:else}
-							<!-- if loaded and still missing data, show error -->
-							<span class="text-error">&lt;failed to load uptime data&gt;</span>
-						{/if}
-					{/if}
-				</div>
-			</div>
+			<h4 class="card-title font-mono text-lg font-semibold">
+				{project.title}
+			</h4>
 
-			<div class="flex gap-2 flex-wrap items-center mb-1">
+			<div class="mb-1 flex flex-wrap items-center gap-2">
 				{#if project.access}
 					{#if project.access.kind === 'link'}
 						<NormalLink
@@ -90,18 +73,18 @@
 			</div>
 		</div>
 
-		<p class="text-sm text-base-content/80 mb-1 grow-0">
+		<p class="mb-1 grow-0 text-sm text-base-content/80">
 			{project.description}
 		</p>
 
-		<div class="flex gap-2 flex-wrap mb-1 grow">
+		<div class="mb-1 flex grow flex-wrap gap-2">
 			{#each project.tags as tag (tag)}
-				<span class="badge badge-neutral badge-sm">{tag}</span>
+				<span class="badge badge-sm badge-neutral">{tag}</span>
 			{/each}
 		</div>
 
 		{#if project.ghRepoName}
-			<div class="flex items-baseline gap-3 flex-wrap text-faint">
+			<div class="text-faint flex flex-wrap items-baseline gap-3">
 				<NormalLink
 					link={{
 						label: 'GitHub',
@@ -110,16 +93,16 @@
 						ownAsset: false
 					}}
 				/>
-				<div class="grow flex justify-end gap-2 items-baseline text-xs font-mono">
+				<div class="flex grow items-baseline justify-end gap-2 font-mono text-xs">
 					{#if githubStats}
-						<div class="tooltip tooltip-info flex items-baseline gap-1" aria-label="GitHub Stars">
+						<div class="tooltip flex items-baseline gap-1 tooltip-info" aria-label="GitHub Stars">
 							<div class="tooltip-content">
 								<span>GitHub Stars</span>
 							</div>
 							<StarIcon class="h-2 w-2" />
 							<span class="pointer-events-none">{githubStats.stars}</span>
 						</div>
-						<div class="tooltip tooltip-info flex items-baseline gap-1" aria-label="GitHub Forks">
+						<div class="tooltip flex items-baseline gap-1 tooltip-info" aria-label="GitHub Forks">
 							<div class="tooltip-content">
 								<span>GitHub Forks</span>
 							</div>
@@ -127,7 +110,7 @@
 							<span class="pointer-events-none">{githubStats.forks}</span>
 						</div>
 						<div
-							class="tooltip tooltip-info flex items-baseline gap-1"
+							class="tooltip flex items-baseline gap-1 tooltip-info"
 							aria-label="Open Issues and Pull Requests"
 						>
 							<div class="tooltip-content max-w-50">

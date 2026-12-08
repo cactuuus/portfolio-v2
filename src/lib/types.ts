@@ -77,7 +77,6 @@ export type ProjectAccessKind = (typeof ProjectAccessKind)[keyof typeof ProjectA
  * - tags: An array of tags associated with the project.
  * - access?: The main way to access the project, if applicable.
  * - ghRepoName?: An optional name for GitHub repository integration.
- * - uptimeData?: An optional data structure for Uptime integration.
  */
 export interface Project {
 	slug: string;
@@ -88,10 +87,6 @@ export interface Project {
 	access?: ProjectAccess;
 	// Optional properties for integration with external services
 	ghRepoName?: string;
-	uptimeData?: {
-		provider: UptimeProvider;
-		monitorId: string;
-	};
 }
 
 /**
@@ -113,50 +108,6 @@ export interface GithubRepoStats {
 	createdAt: string;
 	archived: boolean;
 	license: string | null;
-}
-
-/**
- * Types of uptime monitoring providers. Simply used to avoid magic strings in the codebase.
- */
-export const UptimeProviders = {
-	SONAR: 'Sonar'
-} as const;
-export type UptimeProvider = (typeof UptimeProviders)[keyof typeof UptimeProviders];
-
-/**
- * Types of uptime status. Simply used to avoid magic strings in the codebase.
- */
-export const UptimeStatuses = {
-	UP: 'up',
-	DOWN: 'down',
-	PAUSED: 'paused',
-	PENDING: 'pending',
-	UNKNOWN: 'unknown'
-} as const;
-export type UptimeStatus = (typeof UptimeStatuses)[keyof typeof UptimeStatuses];
-
-/**
- * UptimeStats defines the data used to represent the uptime statistics of a service.
- * - provider: The provider of the uptime monitoring service.
- * - status: The status of the service.
- * - checkFrequency: The frequency of checks, in seconds.
- * - lastCheckedAt: The date and time of the last check.
- * - uptime: The uptime percentage of the service.
- * - totalChecks: The total number of checks performed by the service.
- * - successCount: The number of successful checks performed by the service.
- * - failureCount: The number of failed checks performed by the service.
- * - avgResponseTime: The average response time of the service in milliseconds.
- */
-export interface UptimeStats {
-	provider: UptimeProvider;
-	status: UptimeStatus;
-	checkFrequency: number;
-	lastCheckedAt: string;
-	uptime: number;
-	totalChecks: number;
-	successCount: number;
-	failureCount: number;
-	avgResponseTime: number;
 }
 
 /**

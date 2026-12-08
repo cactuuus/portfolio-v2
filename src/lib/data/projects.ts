@@ -1,20 +1,6 @@
-import { ProjectAccessKind, UptimeProviders, type Project } from '$lib/types';
-import { FSA_UPTIME_ID, DRIP_UPTIME_ID, MISE_UPTIME_ID } from '$app/env/public';
+import { ProjectAccessKind, type Project } from '$lib/types';
 
 export const projects: Project[] = [
-	{
-		slug: 'sonar',
-		title: 'Sonar [WORK IN PROGRESS]',
-		previewImage: '/projects/sonar.avif',
-		description:
-			'An uptime monitor, built to keep an eye on all of my projects. Currently in private beta. Public release planned once proven reliable.',
-		tags: ['Laravel', 'Filament', 'SQLite', 'Uptime Monitor'],
-		access: {
-			kind: ProjectAccessKind.LINK,
-			label: 'sonar.jacopocalvi.com',
-			value: 'https://sonar.jacopocalvi.com'
-		}
-	},
 	{
 		slug: 'fsa-toolkit',
 		title: 'FSA Toolkit',
@@ -26,10 +12,6 @@ export const projects: Project[] = [
 			kind: ProjectAccessKind.LINK,
 			label: 'fsa-toolkit.jacopocalvi.com',
 			value: 'https://fsa-toolkit.jacopocalvi.com/'
-		},
-		uptimeData: {
-			provider: UptimeProviders.SONAR,
-			monitorId: FSA_UPTIME_ID
 		},
 		ghRepoName: 'FSA-simulator'
 	},
@@ -66,10 +48,6 @@ export const projects: Project[] = [
 			label: 'drip.jacopocalvi.com',
 			value: 'https://drip.jacopocalvi.com/'
 		},
-		uptimeData: {
-			provider: UptimeProviders.SONAR,
-			monitorId: DRIP_UPTIME_ID
-		},
 		ghRepoName: 'drip'
 	},
 	{
@@ -83,10 +61,6 @@ export const projects: Project[] = [
 			kind: ProjectAccessKind.LINK,
 			label: 'mise.jacopocalvi.com',
 			value: 'https://mise.jacopocalvi.com/'
-		},
-		uptimeData: {
-			provider: UptimeProviders.SONAR,
-			monitorId: MISE_UPTIME_ID
 		},
 		ghRepoName: 'mise-en-place'
 	},
