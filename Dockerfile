@@ -25,7 +25,9 @@ ENV NODE_ENV=production
 RUN bun run build
 
 # copy production dependencies and source code into final image
+# curl is used for healthchecks within the cointainer
 FROM base AS release
+RUN apk add --no-cache curl
 COPY --from=install /temp/prod/node_modules node_modules
 COPY --from=prerelease /usr/src/app/build ./build
 COPY --from=prerelease /usr/src/app/package.json .
