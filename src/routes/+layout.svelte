@@ -7,7 +7,7 @@
 
 	const title = 'Jacopo Calvi';
 	const description =
-		'Tech enthusiast, graduated from the University of Sussex with a First Class Honours degree in Computer Science. I tinker with many different technologies, with particular focus on web development.';
+		'Personal site of Jacopo Calvi, a CS graduate and hobbyist software developer in the UK. A small archive of projects: web apps, CLI tools and a game or two.';
 </script>
 
 <svelte:head>

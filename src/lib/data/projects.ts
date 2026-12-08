@@ -19,8 +19,8 @@ export const projects: Project[] = [
 		title: 'FSA Toolkit',
 		previewImage: '/projects/fsa-toolkit.avif',
 		description:
-			'A Finite State Automata editor and simulator, with many quality of life features. It is lightweight, fast, and runs entirely in your browser. It supports multiple types of automata, including deterministic, non-deterministic, and pushdown automata.',
-		tags: ['Svelte', 'TypeScript', 'DaisyUI', 'Automata', 'Editor'],
+			'A browser-based editor and simulator for finite state automata, built as my final year project. It is fast, clean, and supports multiple types of automata: deterministic, non-deterministic, and pushdown.',
+		tags: ['Svelte', 'TypeScript', 'DaisyUI', 'Automata'],
 		access: {
 			kind: ProjectAccessKind.LINK,
 			label: 'fsa-toolkit.jacopocalvi.com',
@@ -29,47 +29,12 @@ export const projects: Project[] = [
 		ghRepoName: 'FSA-simulator'
 	},
 	{
-		slug: 'leet',
-		title: 'Leet',
-		description:
-			'A Go CLI for practicing LeetCode problems locally. I built it for myself, as I wanted to use my own IDE to practice and submit LeetCode problems while completely avoid their web interface.',
-		tags: ['Go', 'Terminal', 'CLI', 'LeetCode'],
-		ghRepoName: 'leet'
-	},
-	{
-		slug: 'chess-sh',
-		title: 'Chess-sh',
-		description:
-			'A multiplayer chess game playable entirely in your terminal. No installation, no sign-up, just SSH in. I thought it would be fun to build something that you can play entirely in the terminal, providing user authentication without the need for an annoying sign-in process.',
-		previewImage: '/projects/chess-sh.avif',
-		tags: ['Go', 'SSH', 'SQLite', 'Multiplayer', 'Terminal', 'Chess'],
-		access: {
-			kind: ProjectAccessKind.COMMAND,
-			value: 'ssh chess.jacopocalvi.com'
-		},
-		ghRepoName: 'chess-sh'
-	},
-	{
-		slug: 'drip',
-		title: 'Drip',
-		description:
-			'A simple website I built as part of a Web 3D module, where we had to build and showcase a series of 3D models using Blender. Being an ex-barista, I themed my submission around coffee.',
-		previewImage: '/projects/drip.avif',
-		tags: ['TypeScript', 'Blender', '3D Modelling', 'Three.js', 'Coffee'],
-		access: {
-			kind: ProjectAccessKind.LINK,
-			label: 'drip.jacopocalvi.com',
-			value: 'https://drip.jacopocalvi.com/'
-		},
-		ghRepoName: 'drip'
-	},
-	{
 		slug: 'mise-en-place',
 		title: 'Mise en Place',
 		previewImage: '/projects/mise.avif',
 		description:
-			'A recipe manager for organizing and importing them from other websites. I built it to practice CRUD operations with Laravel and Filament. It saved me from the endless mess of bookmarks I used to have.',
-		tags: ['Laravel', 'PHP', 'Filament', 'Vue', 'SQLite', 'CRUD', 'Food'],
+			'A recipe manager that imports recipes from other websites and keeps them organized, replacing my endless pile of bookmarked recipes.',
+		tags: ['Laravel', 'Filament', 'Vue', 'SQLite', 'Cooking'],
 		access: {
 			kind: ProjectAccessKind.LINK,
 			label: 'mise.jacopocalvi.com',
@@ -78,12 +43,43 @@ export const projects: Project[] = [
 		ghRepoName: 'mise-en-place'
 	},
 	{
+		slug: 'drip',
+		title: 'Drip',
+		previewImage: '/projects/drip.avif',
+		description:
+			'A coffee-themed 3D site built for a university Web 3D module. The models were made in Blender and are rendered in the browser with Three.js.',
+		tags: ['TypeScript', 'Three.js', 'Blender', '3D Modeling'],
+		access: {
+			kind: ProjectAccessKind.LINK,
+			label: 'drip.jacopocalvi.com',
+			value: 'https://drip.jacopocalvi.com/'
+		},
+		ghRepoName: 'drip'
+	},
+	{
+		slug: 'chess-sh',
+		title: 'Chess-sh',
+		previewImage: '/projects/chess-sh.avif',
+		description:
+			'A multiplayer chess game played in the terminal over SSH, using your SSH key instead of a sign-up. No longer hosted, but the source is on GitHub.',
+		tags: ['Go', 'SSH', 'SQLite', 'Multiplayer', 'Terminal'],
+		ghRepoName: 'chess-sh'
+	},
+	{
+		slug: 'leet',
+		title: 'Leet',
+		description:
+			'A Go CLI for practicing LeetCode problems locally. It fetches problems, runs tests and submits solutions from your own editor, with customizable code templates.',
+		tags: ['Go', 'CLI', 'LeetCode'],
+		ghRepoName: 'leet'
+	},
+	{
 		slug: 'ricks-ranch',
 		title: "Rick's Ranch",
 		previewImage: '/projects/ricks-ranch.avif',
 		description:
-			'A fun and short retro shooter, with unpredictable controls. Initially developed in Unity (C#) for HackSussex’s GameJam (2023), where it won in two categories: “most unconventional controls” & “best overall”. I later remastered it using Godot.',
-		tags: ['Godot', 'GameJam', 'Retro Shooter'],
+			'A short retro shooter with deliberately unpredictable controls. Built in Unity (C#) for HackSussex GameJam 2023, where it won “Most Unconventional Controls” and “Best Overall”, then remastered in Godot.',
+		tags: ['Godot', 'Unity', 'Game Jam'],
 		access: {
 			kind: ProjectAccessKind.LINK,
 			label: 'Play on Itch.io',

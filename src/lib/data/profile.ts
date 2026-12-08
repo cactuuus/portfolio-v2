@@ -4,19 +4,12 @@ import { makeGithubUrl } from '$lib/helpers';
 
 export const profile: Profile = {
 	name: 'Jacopo Calvi',
-	title: 'Tech Enthusiast — UK based',
+	title: 'Hobbyist Developer — UK based',
 	description: [
-		'I build, fix, and occasionally break things. LeetCode enjoyer, Linux enthusiast (Arch btw), and professional cat-holder.'
+		'Computer Science graduate from the University of Sussex, class of 2026.',
+		'I build, fix, and occasionally break things. LeetCode enjoyer, Linux enthusiast, and professional cat-holder.'
 	],
-	skills: [
-		'Web Development',
-		'CI/CD',
-		'Self-Hosting',
-		'Database Design',
-		'Python',
-		'TypeScript',
-		'SQL'
-	],
+	skills: ['TypeScript', 'Svelte', 'Go', 'Python', 'SQL', 'Linux', 'Self-hosting'],
 	image: '/profile.avif',
 	links: [
 		{
