@@ -1,4 +1,4 @@
-import { defineEnvVars } from '@sveltejs/kit/hooks';
+import { defineEnvVars } from '@sveltejs/kit/env';
 import * as v from 'valibot';
 
 // NOTE: some of these are set to optional since they won't be available at build time. (aka via Dockerfile build args).
