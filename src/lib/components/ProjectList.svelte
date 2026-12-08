@@ -26,7 +26,7 @@
 </script>
 
 <div>
-	<h3 class="mb-4 px-2 text-center font-mono text-xl font-bold">Personal Projects</h3>
+	<h3 class="mb-4 px-2 text-center font-mono text-xl font-bold">Cool Stuff</h3>
 	<div class="flex flex-col gap-8">
 		{#each projects as project (project.slug)}
 			<ProjectCard {project} githubStats={githubStats[project.slug]} {githubLoaded} />
