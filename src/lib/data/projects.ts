@@ -2,6 +2,19 @@ import { ProjectAccessKind, type Project } from '$lib/types';
 
 export const projects: Project[] = [
 	{
+		slug: 'sudoku',
+		title: 'Sudoku',
+		previewImage: '/projects/sudoku.avif',
+		description:
+			'A mobile-first Sudoku web app with thousands of puzzles spanning various levels of difficulty. It works offline once loaded and supports multiplayer rooms with live progress bars.',
+		tags: ['Svelte', 'Go', 'PWA', 'Multiplayer'],
+		access: {
+			kind: ProjectAccessKind.LINK,
+			label: 'sudoku.jacopocalvi.com',
+			value: 'https://sudoku.jacopocalvi.com/'
+		}
+	},
+	{
 		slug: 'fsa-toolkit',
 		title: 'FSA Toolkit',
 		previewImage: '/projects/fsa-toolkit.avif',
